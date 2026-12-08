@@ -123,7 +123,7 @@ export const projectsBase: ProjectBase[] = [
     name: 'Sunflower',
     role: 'Founder',
     oneLiner:
-      'A private, audio-first journal for iPhone — speak for a minute, and it brings your own words back over days, weeks and months',
+      'Walk and talk, journal in private. What more could you want?!',
     stack: ['Expo', 'React Native', 'Hono'],
     link: { label: 'sunflowervoice.com', href: 'https://sunflowervoice.com' },
     bullets: [
