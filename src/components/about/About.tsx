@@ -4,6 +4,7 @@
 import { siteConfig } from '../../data'
 import { GithubTracker } from './GithubTracker'
 import { HandwrittenName } from './HandwrittenName'
+import { stickerUrl } from '../intro/stickerUrl'
 import { LinkIcon, type LinkIconKind } from './LinkIcon'
 
 /** Which hand-drawn icon goes with a contact link, by its label or address. */
@@ -39,7 +40,7 @@ export function About() {
           lazy so it never competes with the first screen. */}
       <img
         className={styles.sticker}
-        src="/assets/intro/frisbee.webp"
+        src={stickerUrl('frisbee')}
         alt=""
         width={560}
         height={224}
