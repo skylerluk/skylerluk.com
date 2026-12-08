@@ -6,6 +6,23 @@
     <link rel="apple-touch-icon" href="/assets/icon-512.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Skyler Luk</title>
+    <meta name="theme-color" content="#f4f3ef" />
+    <style>html,body{background:#f4f3ef;margin:0}</style>
+    <script>
+      // First visit (no #deep-link): start fetching the intro stickers right away,
+      // in parallel with the app bundle, so the pile is there on first paint.
+      if (location.hash.length < 2) {
+        'frisbee running udon dumbbell hiking writing singing passport sapiens pachinko photo-right macbook-left'
+          .split(' ')
+          .forEach(function (n) {
+            var l = document.createElement('link')
+            l.rel = 'preload'
+            l.as = 'image'
+            l.href = '/assets/intro/' + n + '.webp'
+            document.head.appendChild(l)
+          })
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

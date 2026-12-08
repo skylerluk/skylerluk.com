@@ -90,6 +90,8 @@ export interface SiteConfig {
   role: string
   bio: string
   currentlyBuilding: string
+  /** The intro lines in the About panel; the label is shown in bold. */
+  intro: { label: string; text: string }[]
   githubUser: string
   location: string
   coords: string

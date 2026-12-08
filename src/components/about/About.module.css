@@ -28,47 +28,22 @@
   color: var(--muted);
 }
 
-.bio {
+.intro {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
   font-size: 0.9375rem;
-  line-height: 1.6;
+  line-height: 1.55;
   color: var(--ink-2);
   max-width: 34ch;
 }
 
-.building {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-size: 0.875rem;
-  color: var(--ink-2);
-}
-
-.building strong {
-  font-weight: 500;
+.intro strong {
+  font-weight: 600;
   color: var(--ink);
-}
-
-/* Pulsing accent dot — degrades to a static dot under prefers-reduced-motion
-   (global safety net kills the animation). */
-.pulse {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent);
-  flex: none;
-  animation: pulse 2s ease-in-out infinite;
-}
-
-@keyframes pulse {
-  0%,
-  100% {
-    opacity: 1;
-    box-shadow: 0 0 0 0 var(--accent-soft);
-  }
-  50% {
-    opacity: 0.6;
-    box-shadow: 0 0 0 4px var(--accent-soft);
-  }
 }
 
 /* Slot B1 mounts the GithubTracker into. Reserves height so the layout is
