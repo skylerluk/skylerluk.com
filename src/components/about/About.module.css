@@ -59,6 +59,15 @@
   padding: 0;
 }
 
+/* Full desktop column: with the drawn icons the three links no longer fit on
+   one line, so stack them as a little contact list. */
+@media (min-width: 1101px) and (min-height: 501px) {
+  .links {
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+}
+
 /* The frisbee dive from the intro, stuck on at an angle above the links.
    Only where the column has spare height; hidden on short screens and on
    phones so it never crowds the text. */
@@ -88,6 +97,41 @@
   font-family: var(--font-mono);
   font-size: 0.75rem;
   color: var(--ink-2);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+}
+
+/* Hand-drawn contact icons (LinkIcon.tsx). On hover the strokes redraw
+   themselves like a pen, in a few held steps to match the stop-motion. */
+.link :global(.linkIcon) {
+  flex: none;
+  color: var(--ink);
+  transform: rotate(-3deg);
+}
+.links li:nth-child(even) .link :global(.linkIcon) {
+  transform: rotate(4deg);
+}
+.link:hover :global(.linkIcon) {
+  color: var(--accent);
+}
+.link:hover :global(.linkIcon path) {
+  stroke-dasharray: 1;
+  animation: redraw 0.5s steps(6, end) both;
+}
+@keyframes redraw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .link:hover :global(.linkIcon path) {
+    animation: none;
+  }
 }
 
 .link:hover {
@@ -98,14 +142,6 @@
   outline: 2px solid var(--accent);
   outline-offset: 2px;
   border-radius: 2px;
-}
-
-.arrow {
-  color: var(--muted);
-}
-
-.link:hover .arrow {
-  color: var(--accent);
 }
 
 .linkPending {

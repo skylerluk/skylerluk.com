@@ -12,7 +12,13 @@ import { StickerIntro } from '../components/intro/StickerIntro'
 
 const loadPortfolio = () => import('./Portfolio')
 const Portfolio = lazy(loadPortfolio)
-const warmPortfolio = () => void loadPortfolio()
+// Once the intro's pile has loaded, the network is idle while the visitor
+// clicks through: fetch the portfolio code, then queue every portfolio image
+// at low priority so it is cached before anyone enters.
+const warmPortfolio = () => {
+  void loadPortfolio()
+  void import('./warmAssets').then((m) => m.warmAssets(0))
+}
 
 function App() {
   const [entered, setEntered] = useState(() => window.location.hash.length > 1)
@@ -33,8 +39,6 @@ function App() {
     setEntered(true)
   }
 
-  // Warm the portfolio chunk once the sticker pile has loaded, so it never
-  // competes with the first screen but is ready before anyone clicks through.
   if (!entered) return <StickerIntro onEnter={enterSite} onReady={warmPortfolio} />
   return (
     <Suspense fallback={null}>

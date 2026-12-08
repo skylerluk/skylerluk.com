@@ -3,6 +3,16 @@
 
 import { siteConfig } from '../../data'
 import { GithubTracker } from './GithubTracker'
+import { LinkIcon, type LinkIconKind } from './LinkIcon'
+
+/** Which hand-drawn icon goes with a contact link, by its label or address. */
+function iconFor(label: string, href: string): LinkIconKind | null {
+  const s = `${label} ${href}`.toLowerCase()
+  if (s.includes('mailto:') || s.includes('email')) return 'email'
+  if (s.includes('linkedin')) return 'linkedin'
+  if (s.includes('github')) return 'github'
+  return null
+}
 import styles from './About.module.css'
 
 export function About() {
@@ -59,11 +69,11 @@ export function About() {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  {link.label}
-                  <span className={styles.arrow} aria-hidden="true">
-                    {' '}
-                    ↗
-                  </span>
+                  {(() => {
+                    const kind = iconFor(link.label, link.href)
+                    return kind ? <LinkIcon kind={kind} /> : null
+                  })()}
+                  <span>{link.label}</span>
                 </a>
               )}
             </li>

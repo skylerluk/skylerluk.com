@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import styles from './StickerIntro.module.css'
+import { stickerBlurs } from './stickerBlurs'
 
 // Each sticker starts in the centre pile (`pile`, px from centre) and hops out to
 // its place in the collage. `desk` and `phone` are % of the stage (cqw / cqh)
@@ -33,6 +34,13 @@ const stickers: Sticker[] = [
   { file: 'frisbee', group: 1, size: 240, pile: [-10, -22, -5], desk: [-21, -33, -4], phone: [-12, -29] },
 ]
 
+// Responsive images: phones get the 320 px files, bigger screens the 560 px
+// ones. `sizes` mirrors the CSS box: on phones (<=640px) a sticker is
+// size x 0.135vw x 1.35 (pile scale) wide; on desktop at most size x 1.4 px.
+// index.html preloads with the same srcset/sizes (keep them in step).
+const srcSet = (file: string) => `/assets/intro/${file}-320.webp 320w, /assets/intro/${file}.webp 560w`
+const sizes = (size: number) => `(max-width: 640px) calc(${size} * 0.182vw), ${Math.round(size * 1.4)}px`
+
 const HOP_MS = 620
 const STAGGER_MS = 55
 const lockFor = (group: number) =>
@@ -43,9 +51,11 @@ const prompts = ['click to get to know me', 'a little more…', 'one more']
 export function StickerIntro({ onEnter, onReady }: { onEnter: () => void; onReady?: () => void }) {
   const [step, setStep] = useState(0)
   const [moving, setMoving] = useState(false)
-  // The message stays invisible until the pile has loaded, so a slow image can
-  // never let the words peek through early. A timer is the safety net.
+  // The blurred previews cover the message from first paint, so it no longer
+  // waits for the real stickers. `ready` (all stickers in, or a 2.5 s safety
+  // net) only tells the app it can start warming the portfolio.
   const [loaded, setLoaded] = useState(0)
+  const [sharp, setSharp] = useState<Set<string>>(() => new Set())
   const [timedOut, setTimedOut] = useState(false)
   const ready = loaded >= stickers.length || timedOut
   const timer = useRef<ReturnType<typeof setTimeout>>()
@@ -77,10 +87,7 @@ export function StickerIntro({ onEnter, onReady }: { onEnter: () => void; onRead
 
   const order: Record<number, number> = {}
   return (
-    <main className={styles.intro} data-step={step} data-ready={ready}>
-      <button type="button" className={styles.skip} onClick={onEnter}>
-        skip intro
-      </button>
+    <main className={styles.intro} data-step={step}>
       <div className={styles.stage}>
         <div className={styles.message}>
           <h1>
@@ -115,6 +122,7 @@ export function StickerIntro({ onEnter, onReady }: { onEnter: () => void; onRead
               '--mx': s.phone[0],
               '--my': s.phone[1],
               '--size': s.size,
+              '--blur': `url(${stickerBlurs[s.file]})`,
               '--delay': `${nth * STAGGER_MS}ms`,
               zIndex: index + 1,
             } as CSSProperties
@@ -122,10 +130,18 @@ export function StickerIntro({ onEnter, onReady }: { onEnter: () => void; onRead
               <img
                 key={s.file}
                 src={`/assets/intro/${s.file}.webp`}
+                srcSet={srcSet(s.file)}
+                sizes={sizes(s.size)}
                 alt=""
                 draggable={false}
                 decoding="async"
-                onLoad={() => setLoaded(n => n + 1)}
+                // A tiny blurred preview shows at once and is dropped when the
+                // real sticker lands, so the pile is there at first paint.
+                data-loaded={sharp.has(s.file) || undefined}
+                onLoad={() => {
+                  setSharp(prev => new Set(prev).add(s.file))
+                  setLoaded(n => n + 1)
+                }}
                 onError={() => setLoaded(n => n + 1)}
                 className={`${styles.sticker} ${out ? styles.out : ''}`}
                 style={css}
@@ -144,13 +160,11 @@ export function StickerIntro({ onEnter, onReady }: { onEnter: () => void; onRead
         )}
       </div>
       <p className={styles.prompt} aria-live="polite">
-        {step < 3 ? (
+        {step < 3 && (
           <>
             <span>{prompts[step]}</span>
             <span className={styles.count}>{step} / 3</span>
           </>
-        ) : (
-          <span>a few things that make me, me</span>
         )}
       </p>
     </main>

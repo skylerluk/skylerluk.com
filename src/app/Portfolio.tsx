@@ -7,6 +7,7 @@ import { About, SiteMeta } from '../components/about'
 import { Rail } from '../components/rail'
 import { Preview, ProjectList } from '../components/preview'
 import { useNarrow } from './useNarrow'
+import { hashIndex, warmAssets } from './warmAssets'
 import styles from './Layout.module.css'
 
 export default function Portfolio({ focusOnMount = false }: { focusOnMount?: boolean }) {
@@ -14,6 +15,11 @@ export default function Portfolio({ focusOnMount = false }: { focusOnMount?: boo
   useEffect(() => {
     if (focusOnMount) shell.current?.focus({ preventScroll: true })
   }, [focusOnMount])
+  // Start fetching every image right away, beginning with the project in the
+  // URL (a deep link skips the intro, so nothing was warmed yet).
+  useEffect(() => {
+    warmAssets(hashIndex(), { front: true })
+  }, [])
   // Phones (≤860px wide, or ≤500px tall in landscape): one vertical scroll — About, then every project as its
   // own section — beside a sticky column of sticker tabs. Wider: the
   // wheel-driven rail + single preview.
