@@ -69,7 +69,14 @@ export async function fetchContributions(user: string): Promise<Contrib[]> {
     )
     if (!res.ok) return []
     const data = (await res.json()) as ContributionsResponse
-    const contributions = data.contributions ?? []
+    // Third-party data: keep only well-formed days (YYYY-MM-DD + a count),
+    // so a malformed reply can't crash the About panel.
+    const contributions = (data.contributions ?? []).filter(
+      (c) =>
+        typeof c?.date === 'string' &&
+        /^\d{4}-\d{2}-\d{2}$/.test(c.date) &&
+        Number.isFinite(c.count),
+    )
     const result: Contrib[] = contributions.map((c) => ({
       date: c.date,
       count: c.count,
