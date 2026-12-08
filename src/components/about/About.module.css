@@ -112,3 +112,56 @@
   color: var(--muted);
   cursor: default;
 }
+
+/* Mid widths (861–1100px): About becomes a compact header — the handwritten
+   name with the links beneath it on the left, the three intro lines on the
+   right — so the rail and preview below keep the full height. */
+@media (min-width: 861px) and (max-width: 1100px) and (min-height: 501px) {
+  .about {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      'name intro'
+      'links intro';
+    align-items: start;
+    gap: var(--space-2) var(--space-6);
+    height: auto;
+  }
+
+  .name {
+    grid-area: name;
+  }
+
+  .nameImg {
+    width: 150px;
+  }
+
+  .intro {
+    grid-area: intro;
+    gap: var(--space-1);
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    max-width: 62ch;
+  }
+
+  .links {
+    grid-area: links;
+    margin-top: 0;
+    gap: var(--space-3);
+  }
+
+  .trackerSlot,
+  .sticker {
+    display: none;
+  }
+}
+
+/* Touch screens: 44px-tall tap targets for the contact links. */
+@media (pointer: coarse), (max-width: 860px), (max-height: 500px) {
+  .link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    min-width: 44px;
+  }
+}

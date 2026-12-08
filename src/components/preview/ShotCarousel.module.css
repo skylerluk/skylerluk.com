@@ -57,7 +57,7 @@
 }
 
 /* ---------- Mobile carousel ---------- */
-@media (max-width: 860px) {
+@media (max-width: 860px), (max-height: 500px) {
   .track {
     justify-content: flex-start;
     gap: 0;
@@ -90,8 +90,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 38px;
-    height: 38px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
     border: 1px solid var(--hair);
     background: var(--paper);
@@ -127,23 +127,25 @@
   /* Dot indicators below the frame. */
   .dots {
     display: flex;
-    gap: var(--space-2);
+    gap: 0;
     justify-content: center;
-    margin-top: var(--space-4);
+    margin-top: var(--space-1);
   }
 
+  /* A 7px dot drawn inside a 44px tap target. */
   .dot {
-    width: 7px;
-    height: 7px;
+    --dot: var(--hair);
+    width: 44px;
+    height: 44px;
     padding: 0;
     border: none;
     border-radius: 50%;
-    background: var(--hair);
+    background: radial-gradient(circle, var(--dot) 3.5px, transparent 4px);
     cursor: pointer;
     transition: background 0.15s ease;
   }
 
   .dotActive {
-    background: var(--accent);
+    --dot: var(--accent);
   }
 }

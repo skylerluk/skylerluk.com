@@ -59,7 +59,7 @@
    1280x680) the frames shrink instead of riding up over the project title or
    off the top of the window. The room subtracted covers the window bar, the
    tape overhang, the cream print border and a shot caption. */
-@media (min-width: 861px) {
+@media (min-width: 861px) and (min-height: 501px) {
   .stage {
     container-type: size;
     --fr-max-h: min(460px, calc(100cqh - 84px));
@@ -283,7 +283,7 @@ a.stage:focus-visible {
 /* Laptop widths: the preview column is narrow, so a wide chart/funnel beside
    the caption squeezes the text into a tall column that pushes the prints
    down to thumbnails. Tighten the side padding and the gap to give it room. */
-@media (min-width: 861px) and (max-width: 1400px) {
+@media (min-width: 861px) and (max-width: 1400px) and (min-height: 501px) {
   .preview {
     padding-inline: var(--space-6);
   }
@@ -361,7 +361,7 @@ a.stage:focus-visible {
   text-align: right;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 860px), (max-height: 500px) {
   .preview {
     padding: var(--space-5);
   }
@@ -384,5 +384,47 @@ a.stage:focus-visible {
   .oneLiner,
   .bullets {
     max-width: none;
+  }
+}
+
+/* ---- Phone layout: all projects in one vertical scroll (ProjectList) ---- */
+.list {
+  display: flex;
+  flex-direction: column;
+}
+
+.listItem {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-7) var(--space-4) var(--space-6);
+  /* Tab taps and deep links land with a little paper above the prints. */
+  scroll-margin-top: var(--space-2);
+  min-width: 0;
+}
+
+/* A torn-paper divider between projects, like pages in the book. */
+.listItem + .listItem {
+  border-top: 1px dashed var(--hair);
+}
+
+.listItem > .stage {
+  flex: none;
+}
+
+/* Phones: no label below 11px. */
+@media (max-width: 860px), (max-height: 500px) {
+  .ledgerLabel,
+  .clientsLabel {
+    font-size: 0.6875rem;
+  }
+}
+
+/* Touch screens: links that stand alone get a 44px-tall tap target. */
+@media (pointer: coarse), (max-width: 860px), (max-height: 500px) {
+  .nameLink {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
 }

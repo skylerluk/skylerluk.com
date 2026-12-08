@@ -144,30 +144,48 @@
   }
 }
 
-/* Mobile (≤860px): A's grid turns the rail into a horizontal strip.
-   Horizontal scroll, comfortable tap targets, momentum, hidden scrollbar. */
-@media (max-width: 860px) {
-  .nav {
-    max-height: none;
-    width: 100%;
-  }
+/* Phone layout (≤860px): sticker-book tabs. A slim sticky column of small
+   logo stickers pinned to the left edge; the page scrolls, not the rail.
+   Each tab keeps a 44px tap target around its 40px sticker. */
+.tabs {
+  max-height: none;
+  height: 100%;
+}
 
-  .rail {
-    flex-direction: row;
-    overflow-x: auto;
-    overflow-y: hidden;
-    -webkit-overflow-scrolling: touch;
-    scroll-snap-type: x proximity;
-    /* Room for the active sticker's 1.5x lift + tilt (54px → ~81px), so it
-       is never clipped by the strip, even at either end. */
-    padding: 18px 22px;
-    height: auto;
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
+.tabs .rail {
+  gap: var(--space-1);
+  padding: var(--space-4) 0;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 12px,
+    #000 calc(100% - 12px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 12px,
+    #000 calc(100% - 12px),
+    transparent 100%
+  );
+}
 
-  .tile {
-    scroll-snap-align: center;
-    flex: 0 0 auto;
-  }
+.tabs .tile {
+  width: 44px;
+  height: 44px;
+}
+
+.tabs .logo {
+  width: 40px;
+  height: 40px;
+}
+
+.tabs .logoContain {
+  padding: 4px;
+}
+
+/* The active tab lifts and straightens, like a tab pulled out of the book. */
+.tabs .tile.active {
+  transform: translateX(3px) scale(1.2) rotate(calc(var(--tilt, 0deg) * 0.2));
 }

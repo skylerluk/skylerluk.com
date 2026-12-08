@@ -9,7 +9,7 @@ import { ShotGroup } from './ShotGroup'
 import { RevenueRamp } from './RevenueRamp'
 import { Funnel } from './Funnel'
 import { useHashSync, useNeighborPreload } from './usePreviewSync'
-import type { ProjectLink } from '../../data/types'
+import type { Project, ProjectLink } from '../../data/types'
 import styles from './Preview.module.css'
 
 // Render a bullet, turning the project link's label (e.g. "meetsailor.com")
@@ -93,6 +93,28 @@ export function Preview() {
   const project = projects.find((p) => p.id === shownId) ?? target
   if (!project) return null
 
+  return (
+    <section
+      className={styles.preview}
+      role="region"
+      aria-label="Selected project"
+    >
+      {/* key={project.id} restarts the enter animation on every change; a
+          consistent flex layout keeps height stable so there's no jump. */}
+      <div
+        className={`${styles.fade} ${leaving ? styles.leaving : ''}`}
+        key={project.id}
+      >
+        <ProjectBody project={project} />
+      </div>
+    </section>
+  )
+}
+
+/** One project's prints, caption and index card. Rendered by the desktop
+ *  Preview (one at a time) and by the phone layout's ProjectList (all of them,
+ *  one section each). */
+export function ProjectBody({ project }: { project: Project }) {
   // Clients render in the caption normally, but move under the revenue ramp when
   // one is present (keeps the left column for text + bullets).
   const clientsBlock =
@@ -122,115 +144,104 @@ export function Preview() {
     ) : null
 
   return (
-    <section
-      className={styles.preview}
-      role="region"
-      aria-label="Selected project"
-    >
-      {/* key={project.id} restarts the enter animation on every change; a
-          consistent flex layout keeps height stable so there's no jump. */}
+    <>
+      {(() => {
+        const shots = (
+          <ShotGroup
+            orientation={project.orientation}
+            theme={project.theme}
+            screenshots={project.screenshots}
+            label={project.name}
+          />
+        )
+        return project.link ? (
+          <a
+            className={styles.stage}
+            href={project.link.href}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`Open ${project.name}`}
+          >
+            {shots}
+          </a>
+        ) : (
+          <div className={styles.stage}>{shots}</div>
+        )
+      })()}
+
       <div
-        className={`${styles.fade} ${leaving ? styles.leaving : ''}`}
-        key={project.id}
+        className={`${styles.captionRow} ${
+          project.revenueRamp || project.funnel ? styles.captionRowTop : ''
+        }`}
       >
-        {(() => {
-          const shots = (
-            <ShotGroup
-              orientation={project.orientation}
-              theme={project.theme}
-              screenshots={project.screenshots}
-              label={project.name}
-            />
-          )
-          return project.link ? (
-            <a
-              className={styles.stage}
-              href={project.link.href}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={`Open ${project.name}`}
-            >
-              {shots}
-            </a>
-          ) : (
-            <div className={styles.stage}>{shots}</div>
-          )
-        })()}
-
-        <div
-          className={`${styles.captionRow} ${
-            project.revenueRamp || project.funnel ? styles.captionRowTop : ''
-          }`}
-        >
-          <div className={styles.caption}>
-            <div className={styles.metaRow}>
-              <span className={styles.index}>{project.index}</span>
-              <span className={styles.name} aria-live="polite">
-                {project.link ? (
-                  <a
-                    className={styles.nameLink}
-                    href={project.link.href}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    {project.name}
-                    <span className={styles.nameArrow} aria-hidden="true">
-                      {' '}
-                      ↗
-                    </span>
-                  </a>
-                ) : (
-                  project.name
-                )}
-              </span>
-              <span className={styles.role}>{project.role}</span>
-            </div>
-
-            <p
-              className={`${styles.oneLiner} ${
-                project.contentComplete ? '' : styles.pending
-              }`}
-            >
-              {project.contentComplete
-                ? renderInlineLinks(project.oneLiner)
-                : 'Details coming soon.'}
-            </p>
-
-            {project.bullets && project.bullets.length > 0 && (
-              <ul className={styles.bullets}>
-                {project.bullets.map((b) => (
-                  <li key={b} className={styles.bullet}>
-                    {renderBullet(b, project.link)}
-                  </li>
-                ))}
-              </ul>
-            )}
-
-            {!project.revenueRamp && clientsBlock}
+        <div className={styles.caption}>
+          <div className={styles.metaRow}>
+            <span className={styles.index}>{project.index}</span>
+            <span className={styles.name} aria-live="polite">
+              {project.link ? (
+                <a
+                  className={styles.nameLink}
+                  href={project.link.href}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {project.name}
+                  <span className={styles.nameArrow} aria-hidden="true">
+                    {' '}
+                    ↗
+                  </span>
+                </a>
+              ) : (
+                project.name
+              )}
+            </span>
+            <span className={styles.role}>{project.role}</span>
           </div>
 
-          {/* Right-hand slot: a project has one of a revenue ramp (BSG), a
-              measured funnel (Peppin) or the "by the numbers" ledger
-              (Sailor-style), never several. Clients move under the ramp. */}
-          {project.revenueRamp ? (
-            <RevenueRamp {...project.revenueRamp}>{clientsBlock}</RevenueRamp>
-          ) : project.funnel ? (
-            <Funnel {...project.funnel} />
-          ) : (
-            project.metrics &&
-            project.metrics.length > 0 && (
-              <aside className={styles.ledger} aria-label="By the numbers">
-                {project.metrics.map((m) => (
-                  <div key={m.label} className={styles.ledgerRow}>
-                    <span className={styles.ledgerValue}>{m.value}</span>
-                    <span className={styles.ledgerLabel}>{m.label}</span>
-                  </div>
-                ))}
-              </aside>
-            )
+          <p
+            className={`${styles.oneLiner} ${
+              project.contentComplete ? '' : styles.pending
+            }`}
+          >
+            {project.contentComplete
+              ? renderInlineLinks(project.oneLiner)
+              : 'Details coming soon.'}
+          </p>
+
+          {project.bullets && project.bullets.length > 0 && (
+            <ul className={styles.bullets}>
+              {project.bullets.map((b) => (
+                <li key={b} className={styles.bullet}>
+                  {renderBullet(b, project.link)}
+                </li>
+              ))}
+            </ul>
           )}
+
+          {!project.revenueRamp && clientsBlock}
         </div>
+
+        {/* Right-hand slot: a project has one of a revenue ramp (BSG), a
+          measured funnel (Peppin) or the "by the numbers" ledger
+          (Sailor-style), never several. Clients move under the ramp. */}
+        {project.revenueRamp ? (
+          <RevenueRamp {...project.revenueRamp}>{clientsBlock}</RevenueRamp>
+        ) : project.funnel ? (
+          <Funnel {...project.funnel} />
+        ) : (
+          project.metrics &&
+          project.metrics.length > 0 && (
+            <aside className={styles.ledger} aria-label="By the numbers">
+              {project.metrics.map((m) => (
+                <div key={m.label} className={styles.ledgerRow}>
+                  <span className={styles.ledgerValue}>{m.value}</span>
+                  <span className={styles.ledgerLabel}>{m.label}</span>
+                </div>
+              ))}
+            </aside>
+          )
+        )}
       </div>
-    </section>
+    </>
   )
 }

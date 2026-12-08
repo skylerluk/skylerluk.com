@@ -139,7 +139,7 @@
   display: flex;
   justify-content: space-between;
   font-family: var(--font-mono);
-  font-size: 0.5625rem;
+  font-size: 0.625rem;
   letter-spacing: 0.04em;
   color: var(--muted);
 }
@@ -181,9 +181,18 @@
 }
 
 /* Narrow: full-width, centered beneath the caption. */
-@media (max-width: 860px) {
+@media (max-width: 860px), (max-height: 500px) {
   .ramp {
     width: 100%;
     align-self: center;
+  }
+}
+
+/* Phones: no label below 11px. */
+@media (max-width: 860px), (max-height: 500px) {
+  .span,
+  .axis,
+  .statLabel {
+    font-size: 0.6875rem;
   }
 }

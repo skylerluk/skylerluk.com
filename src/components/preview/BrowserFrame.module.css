@@ -69,7 +69,7 @@
 }
 
 /* Mobile: let the frame fill the column width. */
-@media (max-width: 860px) {
+@media (max-width: 860px), (max-height: 500px) {
   .frame {
     width: 100%;
   }

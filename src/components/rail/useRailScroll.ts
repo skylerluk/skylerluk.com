@@ -20,6 +20,9 @@ const SETTLE_MS = 220 // ease duration for the settle
 interface UseRailScrollArgs {
   listRef: RefObject<HTMLUListElement | null>
   tileRefs: RefObject<(HTMLButtonElement | null)[]>
+  /** Off in the phone layout, where the page scrolls natively and the rail
+   *  is a column of tabs (see Rail's `tabs` mode). */
+  enabled?: boolean
 }
 
 function prefersReducedMotion(): boolean {
@@ -39,7 +42,11 @@ function isEditableTarget(target: EventTarget | null): boolean {
 
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3)
 
-export function useRailScroll({ listRef, tileRefs }: UseRailScrollArgs) {
+export function useRailScroll({
+  listRef,
+  tileRefs,
+  enabled = true,
+}: UseRailScrollArgs) {
   const { activeIndex, projects, setActiveIndex } = usePortfolio()
   const count = projects.length
 
@@ -89,7 +96,7 @@ export function useRailScroll({ listRef, tileRefs }: UseRailScrollArgs) {
 
   // External index changes (click, keyboard, hash): glide the rail there.
   useEffect(() => {
-    if (wheelingRef.current) return
+    if (!enabled || wheelingRef.current) return
     const from = posRef.current
     const to = activeIndex
     if (prefersReducedMotion() || Math.abs(to - from) < 0.001) {
@@ -112,6 +119,7 @@ export function useRailScroll({ listRef, tileRefs }: UseRailScrollArgs) {
 
   // Wheel + keyboard engine — registered once.
   useEffect(() => {
+    if (!enabled) return
     let idleTimer: number | null = null
     let settleRaf = 0
 

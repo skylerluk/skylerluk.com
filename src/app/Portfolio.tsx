@@ -5,7 +5,8 @@ import { useEffect, useRef } from 'react'
 import { PortfolioProvider } from './PortfolioProvider'
 import { About, SiteMeta } from '../components/about'
 import { Rail } from '../components/rail'
-import { Preview } from '../components/preview'
+import { Preview, ProjectList } from '../components/preview'
+import { useNarrow } from './useNarrow'
 import styles from './Layout.module.css'
 
 export default function Portfolio({ focusOnMount = false }: { focusOnMount?: boolean }) {
@@ -13,6 +14,35 @@ export default function Portfolio({ focusOnMount = false }: { focusOnMount?: boo
   useEffect(() => {
     if (focusOnMount) shell.current?.focus({ preventScroll: true })
   }, [focusOnMount])
+  // Phones (≤860px wide, or ≤500px tall in landscape): one vertical scroll — About, then every project as its
+  // own section — beside a sticky column of sticker tabs. Wider: the
+  // wheel-driven rail + single preview.
+  const narrow = useNarrow()
+  if (narrow) {
+    return (
+      <PortfolioProvider>
+        <div
+          ref={shell}
+          id="portfolio"
+          tabIndex={-1}
+          className={styles.narrowShell}
+        >
+          <aside className={styles.tabs}>
+            <Rail tabs />
+          </aside>
+          <main className={styles.narrowMain}>
+            <section className={styles.about}>
+              <About />
+            </section>
+            <ProjectList />
+            <footer className={styles.footer}>
+              <SiteMeta />
+            </footer>
+          </main>
+        </div>
+      </PortfolioProvider>
+    )
+  }
   return (
     <PortfolioProvider>
       <div ref={shell} id="portfolio" tabIndex={-1} className={styles.shell}>
