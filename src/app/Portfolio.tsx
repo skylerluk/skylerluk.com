@@ -8,6 +8,7 @@ import { Rail } from '../components/rail'
 import { Preview, ProjectList } from '../components/preview'
 import { useNarrow } from './useNarrow'
 import { hashIndex, warmAssets } from './warmAssets'
+import { hideBoot } from '../lib/boot'
 import styles from './Layout.module.css'
 
 export default function Portfolio({ focusOnMount = false }: { focusOnMount?: boolean }) {
@@ -18,6 +19,7 @@ export default function Portfolio({ focusOnMount = false }: { focusOnMount?: boo
   // Start fetching every image right away, beginning with the project in the
   // URL (a deep link skips the intro, so nothing was warmed yet).
   useEffect(() => {
+    hideBoot() // a deep link skips the intro: the portfolio is what was loading
     warmAssets(hashIndex(), { front: true })
   }, [])
   // Phones (≤860px wide, or ≤500px tall in landscape): one vertical scroll — About, then every project as its

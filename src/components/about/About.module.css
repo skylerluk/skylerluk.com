@@ -17,6 +17,27 @@
   margin-left: -4px; /* the S's stroke starts a hair inside the image */
 }
 
+/* The hover redraw: each traced stroke is a white "pen" line in the mask,
+   drawn from start to end in turn (timing set inline by HandwrittenName). */
+.nameImg {
+  display: block;
+  height: auto;
+  overflow: visible;
+  cursor: default;
+}
+.nameStroke {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  animation-name: write;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+@keyframes write {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
 .role {
   font-family: var(--font-mono);
   font-weight: 500;
