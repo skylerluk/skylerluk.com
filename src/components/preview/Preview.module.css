@@ -54,6 +54,19 @@
 }
 
 /* When the stage is a link (project has a URL), the whole visual is clickable. */
+/* Desktop: the stage is a size container, so the prints are sized to the
+   room actually left above the caption. On short laptop screens (e.g.
+   1280x680) the frames shrink instead of riding up over the project title or
+   off the top of the window. The room subtracted covers the window bar, the
+   tape overhang, the cream print border and a shot caption. */
+@media (min-width: 861px) {
+  .stage {
+    container-type: size;
+    --fr-max-h: min(460px, calc(100cqh - 84px));
+    --phone-max-h: calc(100cqh - 56px);
+  }
+}
+
 a.stage {
   text-decoration: none;
   transition: transform 0.2s ease;
@@ -225,8 +238,9 @@ a.stage:focus-visible {
 
 .clientRow {
   display: flex;
+  flex-wrap: wrap; /* phones: the four tags wrap instead of overflowing */
   align-items: center;
-  gap: var(--space-5);
+  gap: var(--space-2) var(--space-5);
 }
 
 .clientLogo {
@@ -264,6 +278,18 @@ a.stage:focus-visible {
   align-items: flex-start;
   width: min(100%, 940px);
   gap: var(--space-8);
+}
+
+/* Laptop widths: the preview column is narrow, so a wide chart/funnel beside
+   the caption squeezes the text into a tall column that pushes the prints
+   down to thumbnails. Tighten the side padding and the gap to give it room. */
+@media (min-width: 861px) and (max-width: 1400px) {
+  .preview {
+    padding-inline: var(--space-6);
+  }
+  .captionRowTop {
+    gap: var(--space-6);
+  }
 }
 
 .captionRow .caption {

@@ -59,6 +59,31 @@
   padding: 0;
 }
 
+/* The frisbee dive from the intro, stuck on at an angle above the links.
+   Only where the column has spare height; hidden on short screens and on
+   phones so it never crowds the text. */
+.sticker {
+  display: none;
+}
+
+@media (min-width: 861px) and (min-height: 780px) {
+  .sticker {
+    display: block;
+    width: 120px;
+    height: auto;
+    margin-top: auto;
+    align-self: flex-end;
+    transform: rotate(-7deg);
+    filter: drop-shadow(1px 3px 2px rgb(40 35 25 / 14%));
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .sticker + .links {
+    margin-top: 0;
+  }
+}
+
 .link {
   font-family: var(--font-mono);
   font-size: 0.75rem;

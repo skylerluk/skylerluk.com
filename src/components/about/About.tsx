@@ -30,6 +30,19 @@ export function About() {
         <GithubTracker />
       </div>
 
+      {/* A little sticker from the intro, tucked in by the links. Decorative;
+          lazy so it never competes with the first screen. */}
+      <img
+        className={styles.sticker}
+        src="/assets/intro/frisbee.webp"
+        alt=""
+        width={560}
+        height={224}
+        loading="lazy"
+        decoding="async"
+        draggable={false}
+      />
+
       <ul className={styles.links}>
         {siteConfig.links.map((link) => {
           const pending = link.href === '#'

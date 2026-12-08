@@ -14,7 +14,9 @@ import styles from './GithubTracker.module.css'
 
 type Status = 'loading' | 'ready' | 'error'
 
-const CELLS = 50 // heatmap shows the past ~50 days
+// Heatmap shows the past 16 weeks: small cells, like a strip of the GitHub
+// calendar, so it sits neatly in the 300px About column.
+const CELLS = 16 * 7
 
 const LEVEL_CLASS = [
   styles.level0,

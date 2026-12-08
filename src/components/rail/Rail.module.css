@@ -33,6 +33,25 @@
   /* Hidden scrollbar — the surface stays seamless. */
   scrollbar-width: none;
   -ms-overflow-style: none;
+  /* Tiles that scroll past the active one fade softly into the paper at the
+     top (instead of being sliced by the window edge), and likewise at the
+     bottom of the lane. The top fade ends just above the active sticker. */
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    rgba(0, 0, 0, 0.1) 20px,
+    #000 36px,
+    #000 calc(100% - 40px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    rgba(0, 0, 0, 0.1) 20px,
+    #000 36px,
+    #000 calc(100% - 40px),
+    transparent 100%
+  );
 }
 
 .rail::-webkit-scrollbar {
@@ -139,9 +158,12 @@
     overflow-y: hidden;
     -webkit-overflow-scrolling: touch;
     scroll-snap-type: x proximity;
-    /* ≥44px hit area even though the tile visual stays 46px. */
-    padding: var(--space-3);
+    /* Room for the active sticker's 1.5x lift + tilt (54px → ~81px), so it
+       is never clipped by the strip, even at either end. */
+    padding: 18px 22px;
     height: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 
   .tile {
