@@ -24,7 +24,7 @@
      active tile is held on that top line as you scroll. The tall bottom
      padding lets the last tile reach the top line too. Inline room keeps a
      scaled-up, tilted active sticker from being clipped. */
-  padding: var(--space-7) var(--space-5) calc(100dvh - 120px);
+  padding: var(--space-7) var(--space-5) 0;
   margin: 0;
   height: 100%;
   box-sizing: border-box;
@@ -56,6 +56,16 @@
 
 .rail::-webkit-scrollbar {
   display: none;
+}
+
+/* Room after the last tile so it can scroll up to the top line too. Sized to
+   the lane (a % of the list's own height), not the window: in the shorter
+   mid-width lane a window-sized padding made the list taller than the lane
+   and the last sticker spilled over the footer. */
+.rail::after {
+  content: '';
+  flex: none;
+  height: calc(100% - 54px);
 }
 
 .tile {

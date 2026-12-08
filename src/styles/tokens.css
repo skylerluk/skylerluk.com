@@ -11,7 +11,7 @@
   --card: #fbf8f1; /* index cards and photo-print borders */
   --ink: #2a2420; /* primary text */
   --ink-2: #594e45; /* secondary text */
-  --muted: #998d7f; /* meta / labels */
+  --muted: #84786b; /* meta / labels — dark enough for thin Courier Prime at small sizes */
   --hair: #e1d6c4; /* hairlines, tile borders */
 
   /* Accent — washed red (the passport sticker's red, faded). Used SPARINGLY. */
@@ -22,9 +22,9 @@
   --tape: rgba(222, 196, 150, 0.62); /* washi tape */
 
   /* Type families */
-  --font-serif: 'Fraunces', Georgia, serif;
-  --font-sans: 'Inter', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-serif: 'Fraunces Soft', Georgia, serif;
+  --font-sans: 'Nunito', system-ui, sans-serif;
+  --font-mono: 'Courier Prime', ui-monospace, monospace;
 
   /* Spacing scale */
   --space-1: 4px;
