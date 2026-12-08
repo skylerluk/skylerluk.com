@@ -123,7 +123,7 @@ export const projectsBase: ProjectBase[] = [
     name: 'Sunflower',
     role: 'Founder',
     oneLiner:
-      'A private, audio-first journal for iPhone — speak for a minute, and it brings your own words back over days, weeks and months',
+      'Walk and talk, journal in private. What more could you want?!',
     stack: ['Expo', 'React Native', 'Hono'],
     link: { label: 'sunflowervoice.com', href: 'https://sunflowervoice.com' },
     bullets: [
@@ -222,21 +222,8 @@ export const projectsBase: ProjectBase[] = [
     contentComplete: true,
   },
   {
-    id: 'anthology',
-    index: '10',
-    name: 'Anthology',
-    role: 'Co-Founder & CTO',
-    oneLiner: 'AI-powered real estate brokerage in Dubai',
-    bullets: ['Built Genesis to automate lead response, follow-ups, and client reactivation'],
-    stack: ['AI', 'Real Estate'],
-    link: { label: 'anthologyvm.com', href: 'https://anthologyvm.com' },
-    orientation: 'landscape',
-    theme: 'light',
-    contentComplete: true,
-  },
-  {
     id: 'team_board',
-    index: '11',
+    index: '10',
     name: 'IBM Team Board',
     role: 'Builder',
     oneLiner:
@@ -259,7 +246,7 @@ export const siteConfig: SiteConfig = {
     { label: 'Previously', text: 'Amazon Software Developer, Snowflake Deployment Strategist' },
     {
       label: 'What I could talk all day about',
-      text: 'The books I’m reading, ultimate frisbee, sleep quality, and journaling',
+      text: 'Books, making udon (yum!), sleep quality, and journaling',
     },
   ],
   githubUser: 'skylerluk',
