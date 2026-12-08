@@ -3,6 +3,7 @@
 
 import { siteConfig } from '../../data'
 import { GithubTracker } from './GithubTracker'
+import { HandwrittenName } from './HandwrittenName'
 import { LinkIcon, type LinkIconKind } from './LinkIcon'
 
 /** Which hand-drawn icon goes with a contact link, by its label or address. */
@@ -19,14 +20,8 @@ export function About() {
   return (
     <div className={styles.about}>
       <h1 className={styles.name}>
-        {/* Skyler's own handwriting; the alt text keeps the name readable. */}
-        <img
-          className={styles.nameImg}
-          src="/assets/about/name-handwritten.webp"
-          alt={siteConfig.name}
-          width={640}
-          height={134}
-        />
+        {/* Skyler's own handwriting; hover (or tap) to watch it written again. */}
+        <HandwrittenName name={siteConfig.name} />
       </h1>
       <ul className={styles.intro}>
         {siteConfig.intro.map((line) => (

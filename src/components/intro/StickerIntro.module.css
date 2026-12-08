@@ -20,6 +20,16 @@
   place-items: center;
 }
 
+/* Hidden behind the loading spinner until every sticker has loaded, then a
+   quick fade in, so the pile always appears whole and sharp. */
+.intro[data-ready='false'] > * {
+  opacity: 0;
+  pointer-events: none;
+}
+.intro > * {
+  transition: opacity 0.3s ease;
+}
+
 .stage {
   width: min(1160px, 100vw);
   height: min(820px, 88svh);
@@ -90,8 +100,6 @@
   max-width: none;
   object-fit: contain;
   filter: drop-shadow(1px 3px 2px rgb(40 35 25 / 14%));
-  /* Blurred preview until the real sticker loads (StickerIntro sets --blur). */
-  background: var(--blur) center / contain no-repeat;
   transform: translate(-50%, -50%) translate(var(--px), var(--py)) rotate(var(--pt)) scale(var(--s));
   user-select: none;
 }
@@ -229,8 +237,4 @@
   .intro[data-step='0'] .sticker:last-child {
     animation: none;
   }
-}
-
-.sticker[data-loaded] {
-  background: none;
 }
