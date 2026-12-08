@@ -9,8 +9,14 @@ export function About() {
   return (
     <div className={styles.about}>
       <h1 className={styles.name}>
-        {siteConfig.name}
-        <span className={styles.period}>.</span>
+        {/* Skyler's own handwriting; the alt text keeps the name readable. */}
+        <img
+          className={styles.nameImg}
+          src="/assets/about/name-handwritten.webp"
+          alt={siteConfig.name}
+          width={640}
+          height={134}
+        />
       </h1>
       <ul className={styles.intro}>
         {siteConfig.intro.map((line) => (
@@ -23,6 +29,19 @@ export function About() {
       <div className={styles.trackerSlot}>
         <GithubTracker />
       </div>
+
+      {/* A little sticker from the intro, tucked in by the links. Decorative;
+          lazy so it never competes with the first screen. */}
+      <img
+        className={styles.sticker}
+        src="/assets/intro/frisbee.webp"
+        alt=""
+        width={560}
+        height={224}
+        loading="lazy"
+        decoding="async"
+        draggable={false}
+      />
 
       <ul className={styles.links}>
         {siteConfig.links.map((link) => {

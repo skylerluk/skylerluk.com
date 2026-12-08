@@ -5,23 +5,26 @@
  */
 :root {
   /* Surface & ink */
-  --paper: #f4f3ef; /* the one surface — background everywhere */
-  --panel: #efeee9; /* faint fills (e.g. empty heatmap cells) */
-  --ink: #171613; /* primary text */
-  --ink-2: #4a4842; /* secondary text */
-  --muted: #94918a; /* meta / labels */
-  --hair: #e2e0d9; /* hairlines, tile borders */
+  /* Sticker-book palette: warm cream paper, brown-black ink, washed red. */
+  --paper: #f3ede2; /* the one surface — background everywhere */
+  --panel: #ebe3d4; /* faint fills (e.g. empty heatmap cells) */
+  --card: #fbf8f1; /* index cards and photo-print borders */
+  --ink: #2a2420; /* primary text */
+  --ink-2: #594e45; /* secondary text */
+  --muted: #84786b; /* meta / labels — dark enough for thin Courier Prime at small sizes */
+  --hair: #e1d6c4; /* hairlines, tile borders */
 
-  /* Accent — Electric Violet. Used SPARINGLY. */
-  --accent: #6c4bf5;
-  --accent-2: #8a6bff; /* lighter accent for gradients/hover */
-  --accent-soft: rgba(108, 75, 245, 0.1);
-  --accent-line: rgba(108, 75, 245, 0.3);
+  /* Accent — washed red (the passport sticker's red, faded). Used SPARINGLY. */
+  --accent: #b4554b;
+  --accent-2: #c9796e; /* lighter accent for gradients/hover */
+  --accent-soft: rgba(180, 85, 75, 0.1);
+  --accent-line: rgba(180, 85, 75, 0.3);
+  --tape: rgba(222, 196, 150, 0.62); /* washi tape */
 
   /* Type families */
-  --font-serif: 'Fraunces', Georgia, serif;
-  --font-sans: 'Inter', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-serif: 'Fraunces Soft', Georgia, serif;
+  --font-sans: 'Nunito', system-ui, sans-serif;
+  --font-mono: 'Courier Prime', ui-monospace, monospace;
 
   /* Spacing scale */
   --space-1: 4px;
@@ -39,6 +42,8 @@
   --radius-lg: 14px;
 
   /* Shadows — how work separates from the surface (no container borders) */
-  --shadow-window: 0 24px 56px -22px rgba(30, 25, 45, 0.34);
-  --shadow-phone: 0 26px 60px -20px rgba(30, 25, 45, 0.4);
+  --shadow-window: 0 24px 56px -22px rgba(60, 40, 25, 0.34);
+  --shadow-phone: 0 26px 60px -20px rgba(60, 40, 25, 0.4);
+  --shadow-sticker: 1px 3px 3px rgba(60, 40, 25, 0.16);
+  --shadow-card: 0 1px 2px rgba(60, 40, 25, 0.08), 0 8px 18px -10px rgba(60, 40, 25, 0.28);
 }

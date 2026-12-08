@@ -6,13 +6,16 @@
   /* Height-driven: the stage may only take so much of the viewport, so the
      caption row (bullets + ledger/funnel) always stays in view beneath it. */
   width: auto;
-  height: min(40vh, 360px);
+  height: min(40vh, 360px, var(--phone-max-h, 360px));
   aspect-ratio: 9 / 19.5;
   border-radius: 26px;
   overflow: hidden;
   background: #1c1b1f;
   border: 1px solid #2c2a30;
-  box-shadow: var(--shadow-phone);
+  box-shadow:
+    0 0 0 7px var(--card),
+    0 0 0 8px var(--hair),
+    var(--shadow-phone);
   display: flex;
   flex-direction: column;
   flex: none;
@@ -21,7 +24,7 @@
 /* Mobile: one phone per carousel slide fills the full column width, which would
    make it far too tall. Size it by height instead and let the aspect-ratio pick
    the width, so a single phone sits comfortably in view. */
-@media (max-width: 860px) {
+@media (max-width: 860px), (max-height: 500px) {
   .phone {
     width: auto;
     height: min(58vh, 500px);

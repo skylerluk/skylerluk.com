@@ -6,7 +6,8 @@
 // Model: a continuous position `pos` (in project units) that tracks wheel
 // distance one-to-one, so the rail moves exactly as much as you scroll and
 // stops the moment you do — no banked momentum, no overshoot. The active
-// project is whichever tile is nearest the centre; when input goes quiet the
+// project is whichever tile is nearest the top line (where the first tile
+// sits when the rail is unscrolled); when input goes quiet the
 // rail settles onto it with a short ease (a scroll-snap feel).
 
 import { useEffect, useRef, type RefObject } from 'react'
@@ -19,6 +20,9 @@ const SETTLE_MS = 220 // ease duration for the settle
 interface UseRailScrollArgs {
   listRef: RefObject<HTMLUListElement | null>
   tileRefs: RefObject<(HTMLButtonElement | null)[]>
+  /** Off in the phone layout, where the page scrolls natively and the rail
+   *  is a column of tabs (see Rail's `tabs` mode). */
+  enabled?: boolean
 }
 
 function prefersReducedMotion(): boolean {
@@ -38,7 +42,11 @@ function isEditableTarget(target: EventTarget | null): boolean {
 
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3)
 
-export function useRailScroll({ listRef, tileRefs }: UseRailScrollArgs) {
+export function useRailScroll({
+  listRef,
+  tileRefs,
+  enabled = true,
+}: UseRailScrollArgs) {
   const { activeIndex, projects, setActiveIndex } = usePortfolio()
   const count = projects.length
 
@@ -80,14 +88,15 @@ export function useRailScroll({ listRef, tileRefs }: UseRailScrollArgs) {
       const c = tileCenterX(lo) + (tileCenterX(hi) - tileCenterX(lo)) * f
       list.scrollLeft = c - list.clientWidth / 2
     } else {
+      // Hold the active tile on the top line: where tile 0 rests unscrolled.
       const c = tileCenter(lo) + (tileCenter(hi) - tileCenter(lo)) * f
-      list.scrollTop = c - list.clientHeight / 2
+      list.scrollTop = c - tileCenter(0)
     }
   }
 
   // External index changes (click, keyboard, hash): glide the rail there.
   useEffect(() => {
-    if (wheelingRef.current) return
+    if (!enabled || wheelingRef.current) return
     const from = posRef.current
     const to = activeIndex
     if (prefersReducedMotion() || Math.abs(to - from) < 0.001) {
@@ -110,6 +119,7 @@ export function useRailScroll({ listRef, tileRefs }: UseRailScrollArgs) {
 
   // Wheel + keyboard engine — registered once.
   useEffect(() => {
+    if (!enabled) return
     let idleTimer: number | null = null
     let settleRaf = 0
 

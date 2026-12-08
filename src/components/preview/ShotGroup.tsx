@@ -49,23 +49,18 @@ export function ShotGroup({
           <span className={styles.shotCaption}>{shot.caption}</span>
         )}
       </div>
-    ) : shot?.caption ? (
+    ) : (
       <div className={styles.shotLand}>
         <BrowserFrame
           theme={theme}
           shot={shot}
           label={label}
-          aspect={shot.aspect}
+          aspect={shot?.aspect}
         />
-        <span className={styles.shotCaption}>{shot.caption}</span>
+        {shot?.caption && (
+          <span className={styles.shotCaption}>{shot.caption}</span>
+        )}
       </div>
-    ) : (
-      <BrowserFrame
-        theme={theme}
-        shot={shot}
-        label={label}
-        aspect={shot?.aspect}
-      />
     )
 
   // Multiple shots → carousel (side-by-side on desktop, swipeable on mobile).

@@ -54,6 +54,19 @@
 }
 
 /* When the stage is a link (project has a URL), the whole visual is clickable. */
+/* Desktop: the stage is a size container, so the prints are sized to the
+   room actually left above the caption. On short laptop screens (e.g.
+   1280x680) the frames shrink instead of riding up over the project title or
+   off the top of the window. The room subtracted covers the window bar, the
+   tape overhang, the cream print border and a shot caption. */
+@media (min-width: 861px) and (min-height: 501px) {
+  .stage {
+    container-type: size;
+    --fr-max-h: min(460px, calc(100cqh - 84px));
+    --phone-max-h: calc(100cqh - 56px);
+  }
+}
+
 a.stage {
   text-decoration: none;
   transition: transform 0.2s ease;
@@ -225,8 +238,9 @@ a.stage:focus-visible {
 
 .clientRow {
   display: flex;
+  flex-wrap: wrap; /* phones: the four tags wrap instead of overflowing */
   align-items: center;
-  gap: var(--space-5);
+  gap: var(--space-2) var(--space-5);
 }
 
 .clientLogo {
@@ -266,6 +280,18 @@ a.stage:focus-visible {
   gap: var(--space-8);
 }
 
+/* Laptop widths: the preview column is narrow, so a wide chart/funnel beside
+   the caption squeezes the text into a tall column that pushes the prints
+   down to thumbnails. Tighten the side padding and the gap to give it room. */
+@media (min-width: 861px) and (max-width: 1400px) and (min-height: 501px) {
+  .preview {
+    padding-inline: var(--space-6);
+  }
+  .captionRowTop {
+    gap: var(--space-6);
+  }
+}
+
 .captionRow .caption {
   width: auto;
   flex: 1 1 auto;
@@ -280,10 +306,29 @@ a.stage:focus-visible {
   min-width: 148px;
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--hair);
-  border-radius: var(--radius-md);
-  padding: var(--space-2) var(--space-4);
-  background: var(--paper);
+  /* An index card, taped on at a slight angle. */
+  position: relative;
+  border-radius: 3px;
+  padding: var(--space-3) var(--space-4) var(--space-2);
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+  transform: rotate(0.8deg);
+}
+
+.ledger::before {
+  content: '';
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 56px;
+  height: 18px;
+  transform: translateX(-50%) rotate(-4deg);
+  background: var(--tape);
+  mix-blend-mode: multiply;
+  clip-path: polygon(
+    0 8%, 6% 0, 12% 10%, 18% 0, 82% 0, 88% 10%, 94% 0, 100% 8%,
+    100% 92%, 94% 100%, 88% 90%, 82% 100%, 18% 100%, 12% 90%, 6% 100%, 0 92%
+  );
 }
 
 .ledgerRow {
@@ -316,7 +361,7 @@ a.stage:focus-visible {
   text-align: right;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 860px), (max-height: 500px) {
   .preview {
     padding: var(--space-5);
   }
@@ -339,5 +384,56 @@ a.stage:focus-visible {
   .oneLiner,
   .bullets {
     max-width: none;
+  }
+}
+
+/* ---- Phone layout: all projects in one vertical scroll (ProjectList) ---- */
+.list {
+  display: flex;
+  flex-direction: column;
+}
+
+.listItem {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-7) var(--space-4) var(--space-6);
+  /* Tab taps and deep links land with a little paper above the prints. */
+  scroll-margin-top: var(--space-2);
+  min-width: 0;
+}
+
+/* A torn-paper divider between projects, like pages in the book. */
+.listItem + .listItem {
+  border-top: 1px dashed var(--hair);
+}
+
+.listItem > .stage {
+  flex: none;
+}
+
+/* Phones: no label below 11px. */
+@media (max-width: 860px), (max-height: 500px) {
+  .ledgerLabel,
+  .clientsLabel {
+    font-size: 0.6875rem;
+  }
+}
+
+/* Touch screens: links that stand alone get a 44px-tall tap target. */
+@media (pointer: coarse), (max-width: 860px), (max-height: 500px) {
+  .nameLink {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+@media (min-width: 861px) and (max-width: 1100px) and (min-height: 501px) {
+  .clientRow {
+    gap: var(--space-1) var(--space-3);
+  }
+  .clientTag {
+    padding: 2px 8px;
   }
 }

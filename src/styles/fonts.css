@@ -1,17 +1,24 @@
 /*
- * Self-hosted fonts via @fontsource. Import only the weights we use — keep it lean.
- * Fraunces 300/400/500 · Inter 400/500 · JetBrains Mono 400/500.
+ * Self-hosted fonts. Import only the weights we use — keep it lean.
+ * The look is a sticker book: soft and a little cute, but always legible.
+ *   Headings & numbers — Fraunces, baked soft + wonky (scripts/fraunces-soft.py)
+ *   Body & UI          — Nunito 400/500/600/700 (rounded, very readable)
+ *   Labels & meta      — Courier Prime 400/700 (typewritten label-maker feel)
  */
 
-/* Fraunces — editorial serif (name, project titles, voice) */
-@import '@fontsource/fraunces/300.css';
-@import '@fontsource/fraunces/400.css';
-@import '@fontsource/fraunces/500.css';
+@import '@fontsource/nunito/400.css';
+@import '@fontsource/nunito/500.css';
+@import '@fontsource/nunito/600.css';
+@import '@fontsource/nunito/700.css';
 
-/* Inter — UI + body */
-@import '@fontsource/inter/400.css';
-@import '@fontsource/inter/500.css';
+@import '@fontsource/courier-prime/400.css';
+@import '@fontsource/courier-prime/700.css';
 
-/* JetBrains Mono — micro-labels (index numbers, tags, coords, meta) */
-@import '@fontsource/jetbrains-mono/400.css';
-@import '@fontsource/jetbrains-mono/500.css';
+/* After the imports: CSS ignores @import that follows another rule. */
+@font-face {
+  font-family: 'Fraunces Soft';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 600;
+  src: url('../assets/fonts/fraunces-soft-latin.woff2') format('woff2');
+}

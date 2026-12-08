@@ -7,7 +7,7 @@
 
 .shell {
   min-height: 100vh;
-  background: var(--paper);
+  background: transparent; /* the body carries the paper + grain */
   display: grid;
   grid-template-columns: 300px 220px 1fr;
   grid-template-rows: 1fr auto;
@@ -47,7 +47,7 @@
 
 /* Desktop: pin the shell to the viewport so the rail lane has a definite
    height to scroll within and the preview always fits above the footer. */
-@media (min-width: 861px) {
+@media (min-width: 861px) and (min-height: 501px) {
   .shell {
     height: 100vh;
     height: 100dvh;
@@ -57,30 +57,52 @@
   }
 }
 
-/* ---- Responsive: stack to a single column below ~860px ---- */
-@media (max-width: 860px) {
+/* ---- Mid widths (861–1100px): About collapses into a compact header so
+   the rail and preview keep the full height (and the wheel engine its lane). */
+@media (min-width: 861px) and (max-width: 1100px) and (min-height: 501px) {
   .shell {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto auto 1fr auto;
+    grid-template-columns: 150px minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
     grid-template-areas:
-      'about'
-      'rail'
-      'preview'
-      'footer';
+      'about about'
+      'rail preview'
+      'footer footer';
   }
 
   .about {
-    padding: var(--space-6) var(--space-5);
+    padding: var(--space-5) var(--space-6) var(--space-2);
   }
+}
 
-  .rail {
-    /* Rail becomes a horizontal strip on mobile (C refines internals) */
-    justify-content: flex-start;
-    overflow-x: auto;
-    padding: var(--space-3) var(--space-5);
-  }
+/* ---- Phones (≤860px): see Portfolio's narrow layout ---- */
+.narrowShell {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr);
+  min-height: 100vh;
+  min-height: 100dvh;
+}
 
-  .preview {
-    padding: var(--space-5);
-  }
+/* The sticker tabs: a slim column pinned to the left edge while the page
+   scrolls beside it, with a hand-drawn page edge. */
+.tabs {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  justify-content: center;
+  border-right: 1px dashed var(--hair);
+}
+
+.narrowMain {
+  min-width: 0;
+}
+
+.narrowMain .about {
+  padding: var(--space-6) var(--space-4) var(--space-5);
+}
+
+.narrowMain .footer {
+  padding: var(--space-5) var(--space-4) var(--space-6);
 }
