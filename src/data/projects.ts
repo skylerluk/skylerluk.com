@@ -246,7 +246,7 @@ export const siteConfig: SiteConfig = {
     { label: 'Previously', text: 'Amazon Software Developer, Snowflake Deployment Strategist' },
     {
       label: 'What I could talk all day about',
-      text: 'The books I’m reading, ultimate frisbee, sleep quality, and journaling',
+      text: 'Books, making udon (yum!), sleep quality, and journaling',
     },
   ],
   githubUser: 'skylerluk',
