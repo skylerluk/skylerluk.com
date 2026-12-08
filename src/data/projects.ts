@@ -222,21 +222,8 @@ export const projectsBase: ProjectBase[] = [
     contentComplete: true,
   },
   {
-    id: 'anthology',
-    index: '10',
-    name: 'Anthology',
-    role: 'Co-Founder & CTO',
-    oneLiner: 'AI-powered real estate brokerage in Dubai',
-    bullets: ['Built Genesis to automate lead response, follow-ups, and client reactivation'],
-    stack: ['AI', 'Real Estate'],
-    link: { label: 'anthologyvm.com', href: 'https://anthologyvm.com' },
-    orientation: 'landscape',
-    theme: 'light',
-    contentComplete: true,
-  },
-  {
     id: 'team_board',
-    index: '11',
+    index: '10',
     name: 'IBM Team Board',
     role: 'Builder',
     oneLiner:
