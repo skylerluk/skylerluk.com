@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import styles from './StickerIntro.module.css'
 import { hideBoot } from '../../lib/boot'
+import { stickerUrl } from './stickerUrl'
 
 // Each sticker starts in the centre pile (`pile`, px from centre) and hops out to
 // its place in the collage. `desk` and `phone` are % of the stage (cqw / cqh)
@@ -38,7 +39,7 @@ const stickers: Sticker[] = [
 // ones. `sizes` mirrors the CSS box: on phones (<=640px) a sticker is
 // size x 0.135vw x 1.35 (pile scale) wide; on desktop at most size x 1.4 px.
 // index.html preloads with the same srcset/sizes (keep them in step).
-const srcSet = (file: string) => `/assets/intro/${file}-320.webp 320w, /assets/intro/${file}.webp 560w`
+const srcSet = (file: string) => `${stickerUrl(file, 'small')} 320w, ${stickerUrl(file)} 560w`
 const sizes = (size: number) => `(max-width: 640px) calc(${size} * 0.182vw), ${Math.round(size * 1.4)}px`
 
 const HOP_MS = 620
@@ -129,7 +130,7 @@ export function StickerIntro({ onEnter, onReady }: { onEnter: () => void; onRead
             return (
               <img
                 key={s.file}
-                src={`/assets/intro/${s.file}.webp`}
+                src={stickerUrl(s.file)}
                 srcSet={srcSet(s.file)}
                 sizes={sizes(s.size)}
                 alt=""

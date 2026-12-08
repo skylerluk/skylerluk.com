@@ -28,12 +28,15 @@
       if (location.hash.length < 2) {
         var sizes = { frisbee: 240, running: 155, udon: 150, dumbbell: 165, hiking: 145, writing: 145,
           singing: 140, passport: 125, sapiens: 130, pachinko: 130, 'photo-right': 250, 'macbook-left': 270 }
+        // Mirrors stickerVersions in src/components/intro/stickerUrl.ts.
+        var versions = { frisbee: 2 }
         Object.keys(sizes).forEach(function (n) {
+          var q = versions[n] ? '?v=' + versions[n] : ''
           var l = document.createElement('link')
           l.rel = 'preload'
           l.as = 'image'
-          l.href = '/assets/intro/' + n + '.webp'
-          l.setAttribute('imagesrcset', '/assets/intro/' + n + '-320.webp 320w, /assets/intro/' + n + '.webp 560w')
+          l.href = '/assets/intro/' + n + '.webp' + q
+          l.setAttribute('imagesrcset', '/assets/intro/' + n + '-320.webp' + q + ' 320w, /assets/intro/' + n + '.webp' + q + ' 560w')
           l.setAttribute('imagesizes', '(max-width: 640px) calc(' + sizes[n] + ' * 0.182vw), ' + Math.round(sizes[n] * 1.4) + 'px')
           document.head.appendChild(l)
         })
