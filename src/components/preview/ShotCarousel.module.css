@@ -41,6 +41,15 @@
   max-width: 168px;
 }
 
+/* Taped in by hand: neighbouring prints lean opposite ways. */
+.slide:nth-child(even) {
+  --print-tilt: 0.8deg;
+  --tape-tilt: 4deg;
+}
+.slide:nth-child(3n) {
+  --print-tilt: -0.3deg;
+}
+
 /* Controls hidden on desktop — the side-by-side layout needs none. */
 .arrow,
 .dots {

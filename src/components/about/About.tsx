@@ -9,8 +9,14 @@ export function About() {
   return (
     <div className={styles.about}>
       <h1 className={styles.name}>
-        {siteConfig.name}
-        <span className={styles.period}>.</span>
+        {/* Skyler's own handwriting; the alt text keeps the name readable. */}
+        <img
+          className={styles.nameImg}
+          src="/assets/about/name-handwritten.webp"
+          alt={siteConfig.name}
+          width={640}
+          height={134}
+        />
       </h1>
       <ul className={styles.intro}>
         {siteConfig.intro.map((line) => (

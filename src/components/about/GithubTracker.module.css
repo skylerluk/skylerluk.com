@@ -2,7 +2,7 @@
  * Heatmap level tints. Local to this module by design — B1 must not edit the global
  * tokens file. NOTE (for reviewer): if these accent tints should become shared design
  * tokens, they belong in styles/tokens.css; left local here per the B1 contract.
- *   0 -> --panel, 4 -> --accent (tokens); 1..3 are intermediate violet tints.
+ *   0 -> --panel, 4 -> --accent (tokens); 1..3 are intermediate washed-red tints.
  */
 .tracker {
   display: flex;
@@ -111,13 +111,13 @@
   background: var(--panel);
 }
 .level1 {
-  background: #e7deff;
+  background: #f0d8d1;
 }
 .level2 {
-  background: #c9bbff;
+  background: #e0aa9e;
 }
 .level3 {
-  background: #9e82ff;
+  background: #ca7b6e;
 }
 .level4 {
   background: var(--accent);

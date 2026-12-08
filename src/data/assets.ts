@@ -28,7 +28,7 @@ import type { ProjectAssets } from './types'
 export const projectAssets: Record<string, ProjectAssets> = {
   // Peppin — real iMessage threads (photo logging) + the penguin mark.
   peppin: {
-    logo: '/assets/peppin/logo.png',
+    logo: '/assets/rail/peppin.webp',
     screenshots: [
       {
         src: '/assets/peppin/01.webp',
@@ -45,7 +45,7 @@ export const projectAssets: Record<string, ProjectAssets> = {
 
   // Boi — the "your year in messages" share card (synthetic names), 4:3 crop.
   boi: {
-    logo: '/assets/boi/logo.png',
+    logo: '/assets/rail/boi.webp',
     screenshots: [
       {
         src: '/assets/boi/01.webp',
@@ -57,7 +57,7 @@ export const projectAssets: Record<string, ProjectAssets> = {
 
   // Sunflower — captured from the dev build on the iOS 26 simulator (fixture entries).
   sunflower: {
-    logo: '/assets/sunflower/logo.png',
+    logo: '/assets/rail/sunflower.webp',
     screenshots: [
       {
         src: '/assets/sunflower/01.webp',
@@ -79,7 +79,7 @@ export const projectAssets: Record<string, ProjectAssets> = {
 
   // BrainForge — captured from a local run (Today).
   brainforge: {
-    logo: '/assets/brainforge/logo.png',
+    logo: '/assets/rail/brainforge.webp',
     screenshots: [
       {
         src: '/assets/brainforge/01.webp',
@@ -91,7 +91,7 @@ export const projectAssets: Record<string, ProjectAssets> = {
 
   // E1 — Sailor (real assets, optimized from Skyler's app screens).
   sailor: {
-    logo: '/assets/sailor/logo.png',
+    logo: '/assets/rail/sailor.webp',
     screenshots: [
       {
         src: '/assets/sailor/01.webp',
@@ -113,7 +113,7 @@ export const projectAssets: Record<string, ProjectAssets> = {
 
   // E2 — IBM Team Board.
   team_board: {
-    logo: '/assets/team_board/logo.png',
+    logo: '/assets/rail/team_board.webp',
     screenshots: [
       {
         src: '/assets/team_board/01.webp',
@@ -125,7 +125,7 @@ export const projectAssets: Record<string, ProjectAssets> = {
 
   // E2 — Personal site (interactive 3D desk).
   'skyler-website': {
-    logo: '/assets/skyler-website/logo.png',
+    logo: '/assets/rail/skyler-website.webp',
     screenshots: [
       {
         src: '/assets/skyler-website/01.webp',
@@ -138,7 +138,7 @@ export const projectAssets: Record<string, ProjectAssets> = {
 
   // Berkeley Strategy Group — CRM pipeline screenshot + client logos.
   bsg: {
-    logo: '/assets/bsg/bsg_logo_square.png', // wordmark centered on a white square
+    logo: '/assets/rail/bsg.webp',
     screenshots: [
       {
         src: '/assets/bsg/01.webp',
@@ -156,7 +156,7 @@ export const projectAssets: Record<string, ProjectAssets> = {
 
   // Uber Wrapped — three "wrapped" screens, framed as uniform squares.
   'uber-wrapped': {
-    logo: '/assets/uber-wrapped/uber_logo_square.jpg',
+    logo: '/assets/rail/uber-wrapped.webp',
     screenshots: [
       {
         src: '/assets/uber-wrapped/01.webp',
@@ -178,7 +178,7 @@ export const projectAssets: Record<string, ProjectAssets> = {
 
   // Karpathy Brain — knowledge-graph view.
   'karpathy-brain': {
-    logo: '/assets/karpathy-brain/karpathy_logo_square.png',
+    logo: '/assets/rail/karpathy-brain.webp',
     screenshots: [
       {
         src: '/assets/karpathy-brain/01.webp',
@@ -190,7 +190,7 @@ export const projectAssets: Record<string, ProjectAssets> = {
 
   // Anthology — venture studio site (SF × Dubai).
   anthology: {
-    logo: '/assets/anthology/logo.png',
+    logo: '/assets/rail/anthology.webp',
     screenshots: [
       {
         src: '/assets/anthology/01.webp',

@@ -3,15 +3,18 @@
 // C1: wheel-driven scroll engine + keyboard nav via useRailScroll.
 // Consumes shared state via usePortfolio(); never edits App.tsx / Layout / tokens.
 
-import { useRef } from 'react'
+import { useRef, type CSSProperties } from 'react'
 import { usePortfolio } from '../../app/PortfolioProvider'
 import { useRailScroll } from './useRailScroll'
 import styles from './Rail.module.css'
 
+// Stuck on by hand: alternating sides, slightly uneven angles.
+const TILTS = [-4, 3, -2, 5, -3, 2, -5, 4]
+
 export function Rail() {
   const { projects, activeIndex, setActiveIndex } = usePortfolio()
 
-  // Refs the scroll engine uses to center the active tile in view.
+  // Refs the scroll engine uses to hold the active tile on the top line.
   const listRef = useRef<HTMLUListElement>(null)
   const tileRefs = useRef<(HTMLButtonElement | null)[]>([])
 
@@ -33,6 +36,7 @@ export function Rail() {
                 }}
                 data-index={i}
                 className={`${styles.tile} ${active ? styles.active : ''}`}
+                style={{ '--tilt': `${TILTS[i % TILTS.length]}deg` } as CSSProperties}
                 aria-label={`${project.index} ${project.name}`}
                 aria-current={active ? 'true' : undefined}
                 onClick={() => setActiveIndex(i)}
@@ -45,6 +49,10 @@ export function Rail() {
                     }`}
                     src={project.logo}
                     alt=""
+                    width={54}
+                    height={54}
+                    decoding="async"
+                    draggable={false}
                   />
                 ) : (
                   <span className={styles.monogram} aria-hidden="true">

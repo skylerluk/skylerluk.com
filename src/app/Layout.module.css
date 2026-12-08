@@ -7,7 +7,7 @@
 
 .shell {
   min-height: 100vh;
-  background: var(--paper);
+  background: transparent; /* the body carries the paper + grain */
   display: grid;
   grid-template-columns: 300px 220px 1fr;
   grid-template-rows: 1fr auto;

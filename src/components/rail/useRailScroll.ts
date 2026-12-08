@@ -6,7 +6,8 @@
 // Model: a continuous position `pos` (in project units) that tracks wheel
 // distance one-to-one, so the rail moves exactly as much as you scroll and
 // stops the moment you do — no banked momentum, no overshoot. The active
-// project is whichever tile is nearest the centre; when input goes quiet the
+// project is whichever tile is nearest the top line (where the first tile
+// sits when the rail is unscrolled); when input goes quiet the
 // rail settles onto it with a short ease (a scroll-snap feel).
 
 import { useEffect, useRef, type RefObject } from 'react'
@@ -80,8 +81,9 @@ export function useRailScroll({ listRef, tileRefs }: UseRailScrollArgs) {
       const c = tileCenterX(lo) + (tileCenterX(hi) - tileCenterX(lo)) * f
       list.scrollLeft = c - list.clientWidth / 2
     } else {
+      // Hold the active tile on the top line: where tile 0 rests unscrolled.
       const c = tileCenter(lo) + (tileCenter(hi) - tileCenter(lo)) * f
-      list.scrollTop = c - list.clientHeight / 2
+      list.scrollTop = c - tileCenter(0)
     }
   }
 

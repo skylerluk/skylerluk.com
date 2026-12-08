@@ -14,7 +14,7 @@
   height: 100svh;
   overflow: hidden;
   position: relative;
-  background: var(--paper);
+  background: transparent;
   color: var(--ink);
   display: grid;
   place-items: center;

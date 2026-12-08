@@ -6,17 +6,15 @@
 }
 
 .name {
-  font-family: var(--font-serif);
-  font-weight: 300;
-  font-size: 1.375rem;
-  line-height: 1.05;
-  letter-spacing: -0.01em;
-  color: var(--ink);
+  margin: 0;
+  line-height: 0;
 }
 
-/* Small accent period after the wordmark */
-.period {
-  color: var(--accent);
+/* The handwritten name, inked in black on transparent paper. */
+.nameImg {
+  width: 196px;
+  height: auto;
+  margin-left: -4px; /* the S's stroke starts a hair inside the image */
 }
 
 .role {

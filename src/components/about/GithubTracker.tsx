@@ -79,7 +79,7 @@ export function GithubTracker() {
     return (
       <div className={styles.tracker}>
         <div className={styles.header}>
-          <span className={styles.label}>Contributions</span>
+          <span className={styles.label}>Contributions this year</span>
         </div>
         <p className={styles.fallback}>
           <a href={profileUrl} target="_blank" rel="noreferrer">
@@ -95,7 +95,7 @@ export function GithubTracker() {
     return (
       <div className={styles.tracker} aria-hidden="true">
         <div className={styles.header}>
-          <span className={styles.label}>Contributions</span>
+          <span className={styles.label}>Contributions this year</span>
         </div>
         <div className={styles.grid}>
           {Array.from({ length: CELLS }).map((_, i) => (
@@ -108,16 +108,20 @@ export function GithubTracker() {
 
   // ---- Ready ----
   const cells = contribs.slice(-CELLS)
-  const total = contribs.reduce((sum, c) => sum + c.count, 0)
+  // Count only this calendar year (the feed covers a rolling 12 months).
+  const year = `${new Date().getFullYear()}-`
+  const total = contribs
+    .filter((c) => c.date.startsWith(year))
+    .reduce((sum, c) => sum + c.count, 0)
   const totalLabel = total.toLocaleString()
 
   return (
     <div
       className={styles.tracker}
-      aria-label={`${total} GitHub contributions in the last year`}
+      aria-label={`${total} GitHub contributions this year`}
     >
       <div className={styles.header}>
-        <span className={styles.label}>Contributions</span>
+        <span className={styles.label}>Contributions this year</span>
         <span className={styles.total}>
           <span className={styles.dot} aria-hidden="true" />
           {totalLabel} · live
