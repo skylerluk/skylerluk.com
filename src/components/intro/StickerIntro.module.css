@@ -1,0 +1,252 @@
+/*
+ * Sticker intro. The message is always in the middle of the stage; the stickers
+ * sit on top of it in a pile and hop out to a collage, one group per click.
+ *
+ * Positions come in as unitless numbers from StickerIntro.tsx:
+ *   --ppx/--ppy  pile offset (px from centre; scaled down on phones)
+ *   --dx/--dy    desktop collage spot (% of stage, i.e. cqw / cqh)
+ *   --mx/--my    phone collage spot
+ * The hop is a keyframe walk from pile to spot held on each frame
+ * (steps(1)), which gives it its stop-motion look.
+ */
+
+.intro {
+  height: 100svh;
+  overflow: hidden;
+  position: relative;
+  background: var(--paper);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+}
+
+.stage {
+  width: min(1160px, 100vw);
+  height: min(820px, 88svh);
+  position: relative;
+  container-type: size;
+}
+
+.message {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 26px;
+  padding: 24px;
+  text-align: center;
+  transition: opacity 0.2s;
+}
+.intro[data-ready='false'] .message {
+  opacity: 0;
+}
+.message h1 {
+  font: 400 clamp(22px, 2.6vw, 34px) / 1.6 var(--font-mono);
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+
+.enter {
+  position: relative;
+  z-index: 35; /* above the click layer once the reveal is done */
+  font: 14px var(--font-mono);
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  padding: 8px 12px;
+}
+.enter:hover {
+  color: var(--accent);
+}
+.enter[aria-hidden='true'] {
+  visibility: hidden;
+}
+
+.stickers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.sticker {
+  /* One design px, scaled to the stage so the collage fills big screens and
+     shrinks on short or narrow ones. Sizes and the pile are written in it. */
+  --u: min(0.108cqw, 0.152cqh);
+  --px: calc(var(--ppx) * var(--u));
+  --py: calc(var(--ppy) * var(--u));
+  --x: calc(var(--dx) * 1cqw);
+  --y: calc(var(--dy) * 1cqh);
+  --w: calc(var(--size) * var(--u));
+  --s: 1.12; /* the pile is a touch bigger, as if closer to the camera */
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--w);
+  height: var(--w);
+  max-width: none;
+  object-fit: contain;
+  filter: drop-shadow(1px 3px 2px rgb(40 35 25 / 14%));
+  transform: translate(-50%, -50%) translate(var(--px), var(--py)) rotate(var(--pt)) scale(var(--s));
+  user-select: none;
+}
+
+.out {
+  transform: translate(-50%, -50%) translate(var(--x), var(--y)) rotate(var(--t));
+  animation: hop 620ms var(--delay) both;
+  animation-timing-function: steps(1, end);
+}
+
+/* Six held frames ≈ 10 fps: lift, little arcs and wobbles, then a settle. */
+@keyframes hop {
+  0% {
+    transform: translate(-50%, -50%) translate(var(--px), var(--py)) rotate(var(--pt)) scale(var(--s));
+  }
+  16% {
+    transform: translate(-50%, -50%) translate(var(--px), calc(var(--py) - 14px)) rotate(calc(var(--pt) + 7deg))
+      scale(calc(var(--s) + 0.06));
+  }
+  33% {
+    transform: translate(-50%, -50%)
+      translate(calc(var(--px) + (var(--x) - var(--px)) * 0.28), calc(var(--py) + (var(--y) - var(--py)) * 0.28 - 30px))
+      rotate(calc(var(--pt) - 6deg)) scale(1.1);
+  }
+  50% {
+    transform: translate(-50%, -50%)
+      translate(calc(var(--px) + (var(--x) - var(--px)) * 0.58), calc(var(--py) + (var(--y) - var(--py)) * 0.58 - 26px))
+      rotate(calc(var(--t) + 9deg)) scale(1.07);
+  }
+  67% {
+    transform: translate(-50%, -50%)
+      translate(calc(var(--px) + (var(--x) - var(--px)) * 0.86), calc(var(--py) + (var(--y) - var(--py)) * 0.86 - 12px))
+      rotate(calc(var(--t) - 5deg)) scale(1.03);
+  }
+  84% {
+    transform: translate(-50%, -50%) translate(var(--x), calc(var(--y) + 3px)) rotate(calc(var(--t) + 2deg))
+      scale(0.97, 1.02);
+  }
+  100% {
+    transform: translate(-50%, -50%) translate(var(--x), var(--y)) rotate(var(--t));
+  }
+}
+
+/* A tiny idle shuffle on the pile, to say "touch me". */
+.intro[data-step='0'] .sticker:last-child {
+  animation: nudge 2.4s 1.2s infinite;
+  animation-timing-function: steps(1, end);
+}
+@keyframes nudge {
+  0%,
+  86%,
+  100% {
+    transform: translate(-50%, -50%) translate(var(--px), var(--py)) rotate(var(--pt)) scale(var(--s));
+  }
+  90% {
+    transform: translate(-50%, -50%) translate(var(--px), calc(var(--py) - 6px)) rotate(calc(var(--pt) + 4deg))
+      scale(var(--s));
+  }
+  94% {
+    transform: translate(-50%, -50%) translate(var(--px), var(--py)) rotate(calc(var(--pt) - 2deg)) scale(var(--s));
+  }
+}
+
+.reveal {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 30;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.reveal[aria-disabled='true'] {
+  cursor: default;
+}
+.reveal:focus-visible {
+  outline: 2px dashed var(--accent);
+  outline-offset: -16px;
+  border-radius: 24px;
+}
+
+.skip {
+  position: absolute;
+  right: 24px;
+  top: 20px;
+  z-index: 40;
+  border: 0;
+  padding: 8px;
+  background: none;
+  cursor: pointer;
+  color: var(--ink-2);
+  font: 12px var(--font-mono);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.skip:hover {
+  color: var(--accent);
+}
+.skip:focus-visible,
+.enter:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.prompt {
+  position: absolute;
+  bottom: 18px;
+  left: 0;
+  right: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font: 11px var(--font-mono);
+  color: var(--ink-2);
+  pointer-events: none;
+}
+.count {
+  color: var(--muted);
+}
+
+/* Phones: half-size stickers, a tighter pile, and a collage stacked above and
+   below the message (MacBook upper-left, photo lower-right). */
+@media (max-width: 640px) {
+  .stage {
+    height: 84svh;
+  }
+  .message {
+    padding: 0 28px;
+    gap: 18px;
+  }
+  .message h1 {
+    font-size: clamp(17px, 5vw, 22px);
+    line-height: 1.65;
+  }
+  .sticker {
+    --u: min(0.135cqw, 0.1cqh);
+    --x: calc(var(--mx) * 1cqw);
+    --y: calc(var(--my) * 1cqh);
+    --s: 1.35;
+  }
+  .skip {
+    top: 10px;
+    right: 10px;
+    font-size: 11px;
+  }
+  .prompt {
+    bottom: 14px;
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .out,
+  .intro[data-step='0'] .sticker:last-child {
+    animation: none;
+  }
+}
