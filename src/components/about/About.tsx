@@ -12,12 +12,13 @@ export function About() {
         {siteConfig.name}
         <span className={styles.period}>.</span>
       </h1>
-      <p className={styles.bio}>{siteConfig.bio}</p>
-
-      <p className={styles.building}>
-        <span className={styles.pulse} aria-hidden="true" />
-        Currently — building <strong>{siteConfig.currentlyBuilding}</strong>
-      </p>
+      <ul className={styles.intro}>
+        {siteConfig.intro.map((line) => (
+          <li key={line.label}>
+            <strong>{line.label}:</strong> {line.text}
+          </li>
+        ))}
+      </ul>
 
       <div className={styles.trackerSlot}>
         <GithubTracker />

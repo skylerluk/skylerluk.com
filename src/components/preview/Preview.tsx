@@ -34,6 +34,27 @@ function renderBullet(text: string, link?: ProjectLink): ReactNode {
   ))
 }
 
+// Render "[text](https://…)" inside copy as a link; everything else stays text.
+function renderInlineLinks(text: string): ReactNode {
+  const parts = text.split(/\[([^\]]+)\]\((https?:[^)\s]+)\)/)
+  if (parts.length === 1) return text
+  return parts.map((part, i) =>
+    i % 3 === 1 ? (
+      <a
+        key={i}
+        className={styles.bulletLink}
+        href={parts[i + 1]}
+        target="_blank"
+        rel="noreferrer"
+      >
+        {part}
+      </a>
+    ) : i % 3 === 2 ? null : (
+      part
+    ),
+  )
+}
+
 const OUT_MS = 140 // how long the outgoing preview takes to ease away
 
 function prefersReducedMotion(): boolean {
@@ -163,9 +184,6 @@ export function Preview() {
                 )}
               </span>
               <span className={styles.role}>{project.role}</span>
-              {project.status && (
-                <span className={styles.status}>{project.status}</span>
-              )}
             </div>
 
             <p
@@ -174,7 +192,7 @@ export function Preview() {
               }`}
             >
               {project.contentComplete
-                ? project.oneLiner
+                ? renderInlineLinks(project.oneLiner)
                 : 'Details coming soon.'}
             </p>
 

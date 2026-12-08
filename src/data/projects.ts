@@ -11,8 +11,7 @@ export const projectsBase: ProjectBase[] = [
     name: 'Peppin',
     role: 'Co-Founder',
     oneLiner:
-      'A habit companion you text in iMessage — log by message or photo, and a penguin grows as you keep your streak',
-    status: 'Live',
+      'I’ve always wanted an accountability partner, so I built one in my iMessages! Peppin is a penguin that keeps up with you, and helps you navigate your life and health goals :)',
     stack: ['Bun', 'Postgres', 'iMessage', 'Stripe'],
     link: { label: 'peppin.ai', href: 'https://peppin.ai' },
     bullets: [
@@ -49,8 +48,7 @@ export const projectsBase: ProjectBase[] = [
     name: 'Sailor',
     role: 'Founder',
     oneLiner:
-      'An AI WhatsApp CRM for real estate agents — it sorts leads and runs follow-up around the agent instead of replacing them',
-    status: 'Live',
+      'Real estate agents in the UAE are never on their laptops, yet all CRMs are desktop-only (that’s terrible!). So [Ahad](https://ahadkhot.com/) and I built Sailor, the first mobile WhatsApp CRM. It helps agents manage and follow up with their dozens of shifting leads.',
     stack: ['Next.js', 'WhatsApp API', 'Webhooks'],
     link: { label: 'meetsailor.com', href: 'https://meetsailor.com' },
     bullets: [
@@ -75,6 +73,7 @@ export const projectsBase: ProjectBase[] = [
     role: 'Co-Founder and COO',
     oneLiner:
       'Strategy consultancy specializing in AI strategy and voice of the customer',
+    link: { label: 'berkeleystrategygroup.org', href: 'https://berkeleystrategygroup.org' },
     bullets: [
       'Owned 50+ client relationships end to end',
       'Personally led 100+ client intros with F500 VPs and C-Suite',
@@ -101,8 +100,7 @@ export const projectsBase: ProjectBase[] = [
     name: 'Boi',
     role: 'Founder',
     oneLiner:
-      'An AI assistant inside iMessage that reads the room — a Mac app reads your message history so Boi knows who is waiting on you',
-    status: 'Prototype',
+      'Imagine if you could see a ranking of your friends based on texting behavior…',
     stack: ['Swift', 'TypeScript', 'Railway'],
     bullets: [
       'Texts you who is waiting on a reply, with two drafts in your voice',
@@ -126,7 +124,6 @@ export const projectsBase: ProjectBase[] = [
     role: 'Founder',
     oneLiner:
       'A private, audio-first journal for iPhone — speak for a minute, and it brings your own words back over days, weeks and months',
-    status: 'Live',
     stack: ['Expo', 'React Native', 'Hono'],
     link: { label: 'sunflowervoice.com', href: 'https://sunflowervoice.com' },
     bullets: [
@@ -151,7 +148,6 @@ export const projectsBase: ProjectBase[] = [
     role: 'Builder',
     oneLiner:
       'A daily reasoning workout that diagnoses the skills behind consulting judgment and trains the weakest first',
-    status: 'Internal',
     stack: ['Next.js', 'Postgres', 'Drizzle'],
     bullets: [
       'Tracks 20 skills with uncertainty-weighted mastery estimates',
@@ -178,7 +174,6 @@ export const projectsBase: ProjectBase[] = [
       'A cinematic 2.5D personal site, designed and built from scratch',
       'Interaction design, motion, and creative front-end treated as craft',
     ],
-    status: 'Live',
     stack: ['Design', 'Interactive', '3D'],
     link: {
       label: 'skyler-website.vercel.app',
@@ -198,7 +193,6 @@ export const projectsBase: ProjectBase[] = [
       'Took raw ride history and turned it into a shareable, animated year in review',
       'Design, data viz, and front-end, shipped live at uber-wrapped.vercel.app',
     ],
-    status: 'Live',
     stack: ['React', 'Data viz'],
     link: {
       label: 'uber-wrapped.vercel.app',
@@ -247,7 +241,6 @@ export const projectsBase: ProjectBase[] = [
     role: 'Builder',
     oneLiner:
       'An interactive team board built as a website design challenge — brief to live site in 60 minutes',
-    status: 'Live',
     stack: ['Design', 'Interactive'],
     link: { label: 'teamjay.vercel.app', href: 'https://teamjay.vercel.app' },
     orientation: 'landscape',
@@ -261,6 +254,14 @@ export const siteConfig: SiteConfig = {
   role: 'Builder · Operator · Strategist',
   bio: 'I build products people use, close deals that move companies, and get obsessive about the problems I solve',
   currentlyBuilding: 'Peppin',
+  intro: [
+    { label: 'Currently', text: 'UC Berkeley CS + Business Admin (Haas)' },
+    { label: 'Previously', text: 'Amazon Software Developer, Snowflake Deployment Strategist' },
+    {
+      label: 'What I could talk all day about',
+      text: 'The books I’m reading, ultimate frisbee, sleep quality, and journaling',
+    },
+  ],
   githubUser: 'skylerluk',
   location: 'Berkeley, CA · San Francisco, CA · New York, NY · Hong Kong, SAR',
   coords: '37.87, −122.27',
